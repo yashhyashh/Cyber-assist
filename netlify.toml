@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Cyber Assist is a Streamlit (Python) app. Netlify doesn't run Python servers, so
+# the build packages the app to run in the visitor's browser with stlite.
+[build]
+  command = "python3 build_site.py"
+  publish = "dist"
+
+# Streamlit's sidebar pages have their own URLs (e.g. /reports); serve the app there
+# too so reloading or sharing one doesn't return a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
